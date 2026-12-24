@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-cream: #fdf8f2;
+  --color-ivory: #fffbf6;
+  --color-blush-50: #fef3f6;
+  --color-blush-100: #fbe4ec;
+  --color-blush-200: #f7cadb;
+  --color-blush-300: #efa3bf;
+  --color-blush-400: #e07a9f;
+  --color-blush-500: #c85882;
+  --color-blush-600: #a53f67;
+
+  --color-lavender-50: #f6f3fd;
+  --color-lavender-100: #ebe4fa;
+  --color-lavender-200: #d9ccf5;
+  --color-lavender-300: #bfa9ec;
+  --color-lavender-400: #9f82dc;
+  --color-lavender-500: #7f5fc3;
+
+  --color-plum-700: #4c3658;
+  --color-plum-800: #33243e;
+  --color-plum-900: #22172d;
+  --color-plum-950: #160f20;
+
+  --color-gold-200: #f7e3b5;
+  --color-gold-300: #ecc97b;
+  --color-gold-400: #d8a750;
+  --color-gold-500: #b8842f;
+}
+
+:root {
+  color-scheme: light;
+  --bg-paper: #fdf8f2;
+  --ink: #2c1e34;
+  --ink-soft: #5c4966;
+  --rose-accent: #c85882;
+  --lavender-accent: #7f5fc3;
+  --gold-accent: #c99238;
+  --glass-bg: rgba(255, 251, 246, 0.72);
+  --glass-border: rgba(224, 185, 204, 0.48);
+  --shadow-soft: 0 18px 50px -22px rgba(72, 39, 78, 0.18), 0 4px 16px -8px rgba(72, 39, 78, 0.08);
+  --shadow-card: 0 12px 32px -14px rgba(76, 44, 82, 0.16), 0 2px 8px -2px rgba(76, 44, 82, 0.06);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: #fcf2f7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Compositor-friendly fixed pastel backdrop (avoids costly background-attachment: fixed repaints) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 15% 10%, #fde9f0 0%, transparent 45%),
+    radial-gradient(circle at 85% 18%, #ebe3fb 0%, transparent 46%),
+    radial-gradient(circle at 50% 95%, #fef1e4 0%, transparent 55%),
+    linear-gradient(165deg, #fffaf5 0%, #fcf2f7 48%, #f3eefc 100%);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.glass-surface {
+  background: rgba(255, 251, 246, 0.86);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.paper-card {
+  background: linear-gradient(180deg, rgba(255, 253, 250, 0.96) 0%, rgba(253, 246, 249, 0.94) 100%);
+  border: 1px solid rgba(218, 182, 200, 0.45);
+  box-shadow: var(--shadow-card);
+}
+
+.paper-lined {
+  background-color: #fffcf7;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(216, 178, 196, 0.25) 31px,
+    rgba(216, 178, 196, 0.25) 32px
+  );
+}
+
+/* Accessible focus outlines */
+:where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2.5px solid #a53f67;
+  outline-offset: 3px;
+}
+
+/* Visually hidden helper */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native modal dialog top-layer styling & scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(92vw, 720px);
+  max-width: min(92vw, 720px);
+  max-height: 88dvh;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.28s ease-out,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+dialog[open]:modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog[open]:modal {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(29, 18, 38, 0.42);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition:
+    opacity 0.28s ease-out,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog:modal,
+  dialog::backdrop {
+    transition-duration: 0.12s;
+    transform: none;
+  }
+}
+
+/* Opt-in ambient motion keyframes (only run when reduced motion is off) */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
+}
+
+@keyframes twinkle-star {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes drift-cloud {
+  0% {
+    transform: translateX(-6vw);
+  }
+  100% {
+    transform: translateX(106vw);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.82;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(96px, 108vh, 0) rotate(280deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flutter-wings {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.38);
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(0.92, 1.09) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes heart-rise {
+  0% {
+    transform: translateY(0) scale(0.65) rotate(-8deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-220px) scale(1.25) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes smoke-puff {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(12px, -55px) scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer-text {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.anim-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-gentle 5.8s ease-in-out infinite;
+  }
+}
+
+.anim-twinkle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: twinkle-star 3.2s ease-in-out infinite;
+  }
+}
+
+.anim-butterfly-wings {
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flutter-wings 0.34s ease-in-out infinite;
+  }
+}
+
+.anim-flame {
+  transform-origin: center bottom;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flame-flicker 0.62s ease-in-out infinite;
+  }
+}
+
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Custom sleek range slider for music player */
+input[type="range"].universe-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(200, 88, 130, 0.22);
+  cursor: pointer;
+}
+
+input[type="range"].universe-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #c85882;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(120, 40, 80, 0.3);
+}
+
+input[type="range"].universe-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #c85882;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(120, 40, 80, 0.3);
+}
+
+/* 3D flip utility for Memory Challenge cards */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}

@@ -1,0 +1,202 @@
+# Project: A Little Universe for Isha 🌷
+ 
+Build a stunning, interactive, desktop-first birthday website dedicated to my best friend, Isha.
+
+The website should feel like a magical digital gift rather than a typical birthday greeting page.
+
+## Core Concept
+
+Create a personalized digital universe where Isha can:
+- Discover birthday surprises.
+- Play cute interactive games.
+- Explore memories and photographs.
+- Read personalized messages.
+- Discover hidden easter eggs.
+- Collect little reasons to smile.
+- Revisit the website throughout the year.
+
+The emotional goal is to make her feel appreciated, happy, special and remembered.
+
+## 1. Visual Direction
+
+Design language:
+- Dreamy, whimsical, elegant and cute.
+- Soft pink, lavender, cream and pastel colors.
+- Cherry blossoms, stars, clouds, butterflies and floating particles.
+- Beautiful typography with a combination of elegant serif and modern sans-serif fonts.
+- Smooth transitions and cinematic animations.
+- Beautifully designed custom illustrations.
+- Subtle glassmorphism where appropriate.
+
+Avoid generic AI-generated website templates, excessive gradients, boring cards and cluttered layouts.
+
+Make the design feel handcrafted and premium.
+
+## 2. Opening Experience
+
+Create a full-screen cinematic introduction.
+
+- Display a beautiful animated night sky.
+- Floating stars and cherry blossom petals.
+- Show the text: "A little something for you, Isha..."
+- Display a sealed animated envelope.
+- When she clicks it, open the envelope with a smooth animation.
+- Reveal the birthday greeting.
+- Transition into the main website with a cinematic effect.
+
+## 3. Main Dashboard
+
+Create an interactive dashboard containing:
+
+- Welcome message for Isha.
+- Beautiful animated background.
+- Birthday celebration section.
+- Explore Memories.
+- Little Games.
+- Open Your Gifts.
+- Letters for You.
+- 365 Reasons to Smile.
+
+Use custom icons and meaningful animations.
+
+## 4. Memory Garden
+
+Create a visual scrapbook.
+
+- Polaroid-style photographs.
+- Draggable memory cards.
+- Captions and dates.
+- Handwritten-style notes.
+- Hover animations.
+- A timeline of special memories.
+
+Use placeholder photographs that can easily be replaced with real photographs.
+
+## 5. Interactive Games
+
+Create at least four enjoyable mini-games:
+
+A. Birthday Quiz:
+Questions about Isha, her personality, favourite things and funny habits. Make the questions editable.
+
+B. Catch the Stars:
+A small interactive game where she catches falling stars to collect points.
+
+C. Open the Mystery Box:
+Display several mystery boxes, each containing a surprise message, compliment, joke or digital gift.
+
+D. Memory Challenge:
+A cute memory-matching game with flowers, stars, hearts and other illustrated objects.
+
+Give each game a polished interface, smooth animations and a replay option.
+
+## 6. 365 Little Reasons to Smile
+
+This is the most important feature.
+
+Create a beautiful section with 365 numbered little messages.
+
+Examples:
+- A reminder that she matters.
+- A funny compliment.
+- A motivational message.
+- A little appreciation note.
+- A reminder to take care of herself.
+- A small joke to make her laugh.
+
+Reveal one new message per day, using the local date. Allow her to revisit previously unlocked messages.
+
+Do not lock her out of the other website features.
+
+Make the messages editable through a simple data file.
+
+## 7. Letters for You
+
+Create a digital letter collection.
+
+Examples:
+- Open when you're sad.
+- Open when you're happy.
+- Open when you need motivation.
+- Open when you cannot sleep.
+- Open when you need a laugh.
+- Open on your next birthday.
+
+Each letter should open with an envelope animation.
+
+Use editable placeholder text so I can write my own personal messages.
+
+## 8. Birthday Celebration
+
+Create an interactive birthday cake.
+
+- Beautiful 3D cake or illustrated cake.
+- Animated candles.
+- Clicking or interacting with candles should extinguish them.
+- Trigger confetti and floating hearts.
+- Reveal a final birthday message.
+
+## 9. Hidden Easter Eggs
+
+Add secret interactions:
+- Clicking certain stars reveals hidden messages.
+- A secret button reveals a special surprise.
+- Double-clicking a decorative object reveals a funny message.
+- Add a hidden developer signature.
+
+Do not make the experience confusing or difficult to navigate.
+
+## 10. Music
+
+Add an optional background music player with:
+- Play/pause.
+- Volume control.
+- Mute.
+- A beautiful custom music-player interface.
+
+Do not autoplay audio without user interaction. Use placeholder audio that can be replaced with properly licensed music.
+
+## 11. Technical Requirements
+
+Use:
+- React + Vite.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion.
+- GSAP for cinematic animations where useful.
+- Three.js / React Three Fiber only where meaningful.
+
+Requirements:
+- Desktop-first responsive design.
+- Smooth performance.
+- Clean component architecture.
+- Reusable components.
+- Well-organized assets.
+- LocalStorage for remembering unlocked messages, game progress and preferences.
+- No backend required for the first version.
+- No paid APIs.
+- No authentication.
+- Easy customization of names, photographs, messages and birthday date.
+
+## 12. Final Quality Requirements
+
+This must look and feel like a premium interactive experience.
+
+Prioritize:
+1. Emotional impact.
+2. Beautiful visual design.
+3. Smooth animations.
+4. Interactive experiences.
+5. Easy navigation.
+6. Performance.
+
+Do not build everything as one long scrolling page.
+
+Create a polished experience with meaningful transitions between sections.
+
+Use realistic placeholder content, not repetitive lorem ipsum.
+
+The final result should make Isha smile, laugh, feel appreciated and want to revisit the website.
+
+Project title: "A Little Universe for Isha"
+Tagline: "A little happiness, whenever you need it. ♡"
