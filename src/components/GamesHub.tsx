@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Maximize2, Minimize2, RotateCcw, Trophy, Volume2, Pause } from 'lucide-react';
+import { SmartImage } from './SmartImage';
 
 interface GamesHubProps {
   bestScore: number;
@@ -158,13 +159,12 @@ export const GamesHub: React.FC<GamesHubProps> = ({ bestScore, onNewScore }) => 
                   key={pose.id}
                   className="rounded-2xl bg-gradient-to-br from-blush-50/90 via-ivory to-lavender-50/90 border border-blush-200/55 p-3 flex flex-col lg:flex-row items-center gap-3 text-center lg:text-left"
                 >
-                  <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-xl bg-white/85 border border-blush-100 flex items-center justify-center p-1.5 shrink-0 shadow-sm">
-                    <img
-                      src={pose.img}
-                      alt={`${pose.label} illustration`}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
+                  <SmartImage
+                    src={pose.img}
+                    alt={`${pose.label} illustration`}
+                    wrapperClassName="w-16 h-16 lg:w-20 lg:h-20 rounded-xl bg-white/85 border border-blush-100 flex items-center justify-center p-1.5 shrink-0 shadow-sm"
+                    className="w-full h-full object-contain"
+                  />
                   <div className="min-w-0">
                     <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-lavender-500 bg-lavender-100/80 rounded-full px-2 py-0.5">
                       {pose.note}

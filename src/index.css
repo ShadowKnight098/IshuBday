@@ -367,3 +367,26 @@ input[type="range"].universe-slider::-moz-range-thumb {
 .rotate-y-180 {
   transform: rotateY(180deg);
 }
+
+/* Soft pastel shimmer skeleton for lazy-loading images */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.smart-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(251, 228, 236, 0.72) 0%,
+    rgba(255, 251, 246, 0.94) 50%,
+    rgba(235, 228, 250, 0.74) 100%
+  );
+  background-size: 200% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shimmer-sweep 1.5s ease-in-out infinite;
+  }
+}

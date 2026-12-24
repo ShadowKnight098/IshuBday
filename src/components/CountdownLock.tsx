@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Lock, Sparkles } from 'lucide-react';
 import { BlossomBranch, TulipMark } from './Illustrations';
+import { SmartImage } from './SmartImage';
 
 interface CountdownLockProps {
   unlockAt: string;
@@ -140,9 +141,12 @@ export const CountdownLock: React.FC<CountdownLockProps> = ({ unlockAt, onUnlock
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-20 -mb-10 sm:-mb-12 pointer-events-none select-none"
         >
-          <img
+          <SmartImage
             src="./wait-isha.png"
             alt="Isha smiling in a pink floral dress waiting for her birthday surprise"
+            eager
+            priority="high"
+            shimmerClassName="opacity-0"
             className="w-56 sm:w-68 md:w-72 h-auto object-contain anim-float drop-shadow-[0_18px_28px_rgba(125,58,92,0.22)]"
           />
         </motion.div>

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { CalendarDays, LayoutGrid, MapPin, RotateCcw } from 'lucide-react';
 import { MEMORIES, type MemoryItem } from '../data/memories';
 import { UniverseDialog } from './UniverseDialog';
+import { SmartImage } from './SmartImage';
 import { readStorage, STORAGE_KEYS, writeStorage } from '../utils/storage';
 
 type OffsetMap = Record<string, { x: number; y: number }>;
@@ -154,16 +155,14 @@ export const MemoryGarden: React.FC = () => {
                     className="w-full text-left cursor-pointer group"
                     aria-label={`Read memory note for ${mem.title}`}
                   >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-blush-50">
-                      <img
-                        src={mem.image}
-                        alt={mem.title}
-                        loading="eager"
-                        decoding="async"
-                        draggable={false}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
+                    <SmartImage
+                      src={mem.image}
+                      alt={mem.title}
+                      eager={idx < 3}
+                      draggable={false}
+                      wrapperClassName="aspect-[4/5] w-full rounded-[2px] bg-blush-50"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
                     <figcaption className="mt-3.5 px-1 flex flex-col gap-0.5">
                       <span className="font-hand text-2xl text-plum-900 leading-tight">
                         {mem.title}
@@ -209,11 +208,11 @@ export const MemoryGarden: React.FC = () => {
                     className="sm:col-span-5 aspect-[4/3] sm:aspect-auto overflow-hidden cursor-pointer group"
                     aria-label={`Zoom photo ${mem.title}`}
                   >
-                    <img
+                    <SmartImage
                       src={mem.image}
                       alt={mem.title}
-                      loading="eager"
-                      decoding="async"
+                      eager={idx < 2}
+                      wrapperClassName="w-full h-full"
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </button>
@@ -253,9 +252,12 @@ export const MemoryGarden: React.FC = () => {
         {selected && (
           <div className="grid grid-cols-1 md:grid-cols-12">
             <div className="md:col-span-7 bg-blush-50 flex items-center justify-center max-h-[75dvh] overflow-hidden">
-              <img
+              <SmartImage
                 src={selected.image}
                 alt={selected.title}
+                eager
+                priority="high"
+                wrapperClassName="w-full h-full"
                 className="w-full h-full object-cover object-top"
               />
             </div>

@@ -5,6 +5,7 @@ import { siteConfig } from '../config/siteConfig';
 import { REASONS_365 } from '../data/reasons365';
 import { LETTERS } from '../data/letters';
 import { getDaysUntilNextBirthday } from '../utils/dateUtils';
+import { SmartImage } from './SmartImage';
 import {
   BlossomBranch,
   CakeSmallIcon,
@@ -204,23 +205,23 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
           {/* Mini Polaroid stack preview using real photos */}
           <div className="relative h-32 my-3 flex items-center justify-center overflow-hidden rounded-2xl bg-blush-50/45">
-            <img
+            <SmartImage
               src="./memories/02.jpeg"
               alt="Misty mountain lake memory preview"
-              decoding="async"
-              className="w-20 h-24 object-cover rounded-md bg-white p-1 pb-3 shadow-md -rotate-12 -translate-x-8 transition-transform duration-300 group-hover:-rotate-[16deg] group-hover:-translate-x-10"
+              wrapperClassName="w-20 h-24 rounded-md bg-white p-1 pb-3 shadow-md -rotate-12 -translate-x-8 transition-transform duration-300 group-hover:-rotate-[16deg] group-hover:-translate-x-10"
+              className="w-full h-full object-cover rounded-[2px]"
             />
-            <img
+            <SmartImage
               src="./memories/08.jpeg"
               alt="Evening rain street memory preview"
-              decoding="async"
-              className="w-20 h-24 object-cover rounded-md bg-white p-1 pb-3 shadow-lg rotate-2 z-10 transition-transform duration-300 group-hover:scale-105"
+              wrapperClassName="w-20 h-24 rounded-md bg-white p-1 pb-3 shadow-lg rotate-2 z-10 transition-transform duration-300 group-hover:scale-105"
+              className="w-full h-full object-cover rounded-[2px]"
             />
-            <img
+            <SmartImage
               src="./memories/10.jpeg"
               alt="Red ribbon hilltop memory preview"
-              decoding="async"
-              className="w-20 h-24 object-cover rounded-md bg-white p-1 pb-3 shadow-md rotate-12 translate-x-8 transition-transform duration-300 group-hover:rotate-[16deg] group-hover:translate-x-10"
+              wrapperClassName="w-20 h-24 rounded-md bg-white p-1 pb-3 shadow-md rotate-12 translate-x-8 transition-transform duration-300 group-hover:rotate-[16deg] group-hover:translate-x-10"
+              className="w-full h-full object-cover rounded-[2px]"
             />
           </div>
 
@@ -265,20 +266,26 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
 
           <div className="relative h-32 my-3 flex items-center justify-center gap-3 rounded-2xl bg-white/55 border border-lavender-200/50 px-4">
-            <img
+            <SmartImage
               src="./game-art/g1.png"
               alt="Sky Hop idle pose"
-              className="h-24 w-auto object-contain transition-transform duration-300 group-hover:-rotate-6"
+              wrapperClassName="h-24 w-20 flex items-center justify-center transition-transform duration-300 group-hover:-rotate-6"
+              className="h-full w-full object-contain"
+              shimmerClassName="rounded-xl"
             />
-            <img
+            <SmartImage
               src="./game-art/g2.png"
               alt="Sky Hop flying pose"
-              className="h-24 w-auto object-contain transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-105"
+              wrapperClassName="h-24 w-24 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-105"
+              className="h-full w-full object-contain"
+              shimmerClassName="rounded-xl"
             />
-            <img
+            <SmartImage
               src="./game-art/g3.png"
               alt="Sky Hop crash pose"
-              className="h-20 w-auto object-contain transition-transform duration-300 group-hover:rotate-6"
+              wrapperClassName="h-20 w-20 flex items-center justify-center transition-transform duration-300 group-hover:rotate-6"
+              className="h-full w-full object-contain"
+              shimmerClassName="rounded-xl"
             />
           </div>
 
