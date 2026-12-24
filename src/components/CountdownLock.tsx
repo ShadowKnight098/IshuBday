@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Lock, Sparkles } from 'lucide-react';
 import { BlossomBranch, TulipMark } from './Illustrations';
@@ -34,6 +34,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export const CountdownLock: React.FC<CountdownLockProps> = ({ unlockAt, onUnlock }) => {
   const targetMs = useMemo(() => new Date(unlockAt).getTime(), [unlockAt]);
   const [time, setTime] = useState<TimeParts>(() => getTimeRemaining(targetMs));
+  const tapCountRef = useRef(0);
+  const tapResetRef = useRef<number | null>(null);
 
   const petals = useMemo(
     () =>
@@ -70,8 +72,25 @@ export const CountdownLock: React.FC<CountdownLockProps> = ({ unlockAt, onUnlock
     };
     tick();
     const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      if (tapResetRef.current) window.clearTimeout(tapResetRef.current);
+    };
   }, [targetMs, onUnlock]);
+
+  // Secret shortcut: click/tap Isha's illustration 3 times within 1.5s to bypass timer
+  const handleSecretTap = () => {
+    tapCountRef.current += 1;
+    if (tapResetRef.current) window.clearTimeout(tapResetRef.current);
+    if (tapCountRef.current >= 3) {
+      tapCountRef.current = 0;
+      onUnlock();
+      return;
+    }
+    tapResetRef.current = window.setTimeout(() => {
+      tapCountRef.current = 0;
+    }, 1500);
+  };
 
   const units =
     time.days > 0
@@ -132,22 +151,36 @@ export const CountdownLock: React.FC<CountdownLockProps> = ({ unlockAt, onUnlock
         ))}
       </div>
 
-      {/* Main Centered Stack: Isha perched right above the countdown card */}
+      {/* Main Centered Stack: Isha seated right on the top ledge of the countdown box */}
       <div className="relative z-10 flex flex-col items-center w-full max-w-lg">
-        {/* Cute anime illustration sitting above the box */}
+        {/* Clickable anime illustration seated naturally on the box edge (3 taps = secret bypass!) */}
         <motion.div
           initial={{ opacity: 0, y: 18, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 -mb-10 sm:-mb-12 pointer-events-none select-none"
+          className="relative z-20 -mb-[92px] sm:-mb-[106px] select-none"
         >
-          <SmartImage
-            src="./wait-isha.png"
-            alt="Isha smiling in a pink floral dress waiting for her birthday surprise"
-            eager
-            priority="high"
-            shimmerClassName="opacity-0"
-            className="w-56 sm:w-68 md:w-72 h-auto object-contain anim-float drop-shadow-[0_18px_28px_rgba(125,58,92,0.22)]"
+          <button
+            type="button"
+            onClick={handleSecretTap}
+            aria-label="Isha smiling in a pink floral dress waiting for her birthday surprise"
+            className="block cursor-default bg-transparent border-0 p-0 focus-visible:outline-none active:scale-[0.985] transition-transform"
+          >
+            <SmartImage
+              src="./wait-isha.png"
+              alt=""
+              eager
+              priority="high"
+              draggable={false}
+              shimmerClassName="opacity-0"
+              className="w-[260px] sm:w-[300px] h-auto object-contain drop-shadow-[0_14px_20px_rgba(125,58,92,0.18)]"
+            />
+          </button>
+          {/* Grounded contact shadow right on the box top rim beneath her skirt & palm */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[88px] sm:bottom-[102px] w-44 h-3.5 rounded-full blur-md opacity-25"
+            style={{ background: 'radial-gradient(ellipse, #6e3554 0%, transparent 72%)' }}
           />
         </motion.div>
 
@@ -157,10 +190,10 @@ export const CountdownLock: React.FC<CountdownLockProps> = ({ unlockAt, onUnlock
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Birthday countdown lock"
-          className="relative z-10 w-full rounded-[34px] px-6 sm:px-9 pt-12 sm:pt-14 pb-8 text-center border border-blush-200/80 shadow-[0_26px_64px_-24px_rgba(120,56,92,0.28),0_6px_20px_-8px_rgba(140,104,194,0.18)]"
+          className="relative z-10 w-full rounded-[34px] px-6 sm:px-9 pt-[108px] sm:pt-[122px] pb-8 text-center border border-blush-200/80 shadow-[0_26px_64px_-24px_rgba(120,56,92,0.28),0_6px_20px_-8px_rgba(140,104,194,0.18)]"
           style={{
             background:
-              'linear-gradient(155deg, rgba(255, 252, 248, 0.94) 0%, rgba(253, 236, 243, 0.92) 52%, rgba(241, 233, 253, 0.92) 100%)',
+              'linear-gradient(155deg, rgba(255, 252, 248, 0.95) 0%, rgba(253, 236, 243, 0.93) 52%, rgba(241, 233, 253, 0.93) 100%)',
             backdropFilter: 'blur(10px)',
             WebkitBackdropFilter: 'blur(10px)',
           }}
