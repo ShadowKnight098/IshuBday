@@ -12,13 +12,13 @@ export interface MusicTrack {
 
 /**
  * Automatically loads EVERY audio file placed inside `src/data/music/`!
- * Supported formats: .mp3, .mpeg, .mpg, .wav, .ogg, .opus, .m4a, .flac, .aac, .webm
+ * Supported formats: .mp3, .mpeg, .mpg, .wav, .ogg, .opus, .m4a, .mp4, .flac, .aac, .webm
  *
  * Just drop your song files into `src/data/music/` (e.g. `perfect.mp3` or
  * `01-our-song.mp3`) — they will automatically appear in the music player!
  */
 const discoveredAudio = import.meta.glob<string>(
-  './music/*.{mp3,MP3,mpeg,MPEG,mpg,MPG,wav,WAV,ogg,OGG,opus,OPUS,m4a,M4A,flac,FLAC,aac,AAC,webm,WEBM}',
+  './music/*.{mp3,MP3,mpeg,MPEG,mpg,MPG,wav,WAV,ogg,OGG,opus,OPUS,m4a,M4A,mp4,MP4,flac,FLAC,aac,AAC,webm,WEBM}',
   { eager: true, import: 'default' }
 );
 

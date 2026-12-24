@@ -26,6 +26,8 @@ export default defineConfig({
     '**/*.MP3',
     '**/*.m4a',
     '**/*.M4A',
+    '**/*.mp4',
+    '**/*.MP4',
     '**/*.opus',
     '**/*.OPUS',
     '**/*.flac',

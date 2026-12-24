@@ -16,7 +16,7 @@ import { MELODY_TRACKS, playMusicBoxNote } from '../utils/sound';
 function getAudioMimeType(title: string, url?: string): string | undefined {
   const lower = `${url ?? ''} ${title}`.toLowerCase();
   if (lower.includes('.mpeg') || lower.includes('.mpg') || lower.includes('.mp3')) return 'audio/mpeg';
-  if (lower.includes('.m4a')) return 'audio/mp4';
+  if (lower.includes('.m4a') || lower.includes('.mp4')) return 'audio/mp4';
   if (lower.includes('.wav')) return 'audio/wav';
   if (lower.includes('.ogg') || lower.includes('.opus')) return 'audio/ogg';
   if (lower.includes('.flac')) return 'audio/flac';
