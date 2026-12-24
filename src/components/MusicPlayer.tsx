@@ -188,6 +188,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
                     type="button"
                     onClick={handlePrevTrack}
                     aria-label="Previous track"
+                    title="Previous track"
                     className="w-8 h-8 rounded-full flex items-center justify-center bg-white/75 border border-blush-200/70 text-plum-800 hover:bg-blush-50 cursor-pointer"
                   >
                     <SkipBack className="w-3.5 h-3.5" />
@@ -210,8 +211,10 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
                     type="button"
                     onClick={handleNextTrack}
                     aria-label="Next track"
-                    className="w-8 h-8 rounded-full flex items-center justify-center bg-white/75 border border-blush-200/70 text-plum-800 hover:bg-blush-50 cursor-pointer"
+                    title="Next track"
+                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold bg-white/85 border border-blush-200/80 text-plum-800 hover:bg-blush-50 cursor-pointer transition-colors"
                   >
+                    <span>Next</span>
                     <SkipForward className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -252,30 +255,57 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
 
             {/* Track list when multiple tracks exist */}
             {MUSIC_TRACKS.length > 1 && (
-              <ul className="mt-3 pt-2.5 border-t border-blush-100 space-y-1 max-h-32 overflow-y-auto">
-                {MUSIC_TRACKS.map((t, idx) => {
-                  const active = idx === safeIndex;
-                  return (
-                    <li key={t.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          noteIdxRef.current = 0;
-                          setTrackIndex(idx);
-                          setPlaying(true);
-                        }}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs truncate transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-blush-100/90 text-blush-600 font-semibold'
-                            : 'text-plum-700/80 hover:bg-white/70'
-                        }`}
-                      >
-                        {idx + 1}. {t.title}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="mt-3 pt-2.5 border-t border-blush-100">
+                <div className="flex items-center justify-between mb-1.5 px-1">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-plum-700/65">
+                    Playlist · {MUSIC_TRACKS.length} tracks
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleNextTrack();
+                      setPlaying(true);
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-blush-600 hover:text-blush-500 cursor-pointer"
+                  >
+                    Play next <SkipForward className="w-3 h-3" />
+                  </button>
+                </div>
+                <ul className="space-y-1 max-h-32 overflow-y-auto">
+                  {MUSIC_TRACKS.map((t, idx) => {
+                    const active = idx === safeIndex;
+                    const isUpNext = idx === (safeIndex + 1) % MUSIC_TRACKS.length;
+                    return (
+                      <li key={t.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            noteIdxRef.current = 0;
+                            setTrackIndex(idx);
+                            setPlaying(true);
+                          }}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-blush-100/90 text-blush-600 font-semibold'
+                              : 'text-plum-700/80 hover:bg-white/70'
+                          }`}
+                        >
+                          <span className="truncate">
+                            {idx + 1}. {t.title}
+                          </span>
+                          {active ? (
+                            <span className="text-[10px] font-semibold shrink-0">
+                              {playing ? 'Playing' : 'Selected'}
+                            </span>
+                          ) : isUpNext ? (
+                            <span className="text-[10px] text-plum-700/55 shrink-0">Next</span>
+                          ) : null}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             )}
 
             {!HAS_USER_MUSIC_FILES && (
@@ -288,7 +318,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
       </AnimatePresence>
 
       {/* Compact floating pill */}
-      <div className="glass-surface rounded-full pl-2 pr-3 py-1.5 flex items-center gap-2">
+      <div className="glass-surface rounded-full pl-2 pr-2 py-1.5 flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
@@ -305,11 +335,23 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
           type="button"
           onClick={() => setExpanded((e) => !e)}
           aria-expanded={expanded}
-          className="flex items-center gap-1.5 text-xs font-medium text-plum-800 hover:text-blush-600 cursor-pointer"
+          className="flex items-center gap-1.5 px-1 text-xs font-medium text-plum-800 hover:text-blush-600 cursor-pointer"
         >
-          <span className="hidden sm:inline max-w-[130px] truncate">{track.title}</span>
+          <span className="hidden sm:inline max-w-[125px] truncate">{track.title}</span>
           <span className="sm:hidden">Music</span>
         </button>
+
+        {MUSIC_TRACKS.length > 1 && (
+          <button
+            type="button"
+            onClick={handleNextTrack}
+            aria-label="Next track"
+            title={`Next: ${MUSIC_TRACKS[(safeIndex + 1) % MUSIC_TRACKS.length].title}`}
+            className="w-7 h-7 rounded-full flex items-center justify-center text-plum-700 hover:bg-blush-100 hover:text-blush-600 transition-colors cursor-pointer"
+          >
+            <SkipForward className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
     </div>
   );
