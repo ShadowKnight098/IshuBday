@@ -57,9 +57,9 @@ export const REASON_CATEGORY_META: Record<
 const RAW_REASONS: [ReasonCategory, string][] = [
   // Days 1–60
   ['matters', 'Happy Birthday, Isha! Today is literally proof that the universe decided the world needed more warmth, laughter, and magic.'],
-  ['compliment', 'You have the kind of smile that makes strangers feel welcome and friends feel instantly safe.'],
-  ['selfcare', 'Gentle check-in: unclench your jaw, drop your shoulders, and take one really slow breath right now.'],
-  ['joke', 'What did the strawberry say to the other strawberry? "If you weren’t so sweet, we wouldn’t be in this jam!"'],
+  ['compliment', 'You Know what ,  tu has the rahi kar isha , kaafi sundar lagthe hai '],
+  ['selfcare', 'Jyada Nako soch kar so hoga so hoga so take it easy and agar se ko problem ho to merko bata dena plx'],
+  ['joke', 'terko woh days yaad kitna chutiyapa kare the tera sath ( mein bhi samrat ) so that we could impress you "'],
   ['appreciation', 'Thank you for turning ordinary conversations into memories I keep smiling about hours later.'],
   ['motivation', 'You do not have to see the whole staircase today. One tiny, honest step counts as progress.'],
   ['matters', 'Someone out there still remembers a small kind thing you said to them months ago.'],
